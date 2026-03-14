@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 60%;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .file-label {
+            margin-top: 5px;
+            font-weight: normal;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Scholarship Registration Form</h2>
+        <form id="scholarshipForm" action="submit_form.php" method="POST" enctype="multipart/form-data">
+            
+            <!-- Personal Details -->
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName" required>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="">--Select--</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required>
+
+            <label for="address">Address:</label>
+            <textarea id="address" name="address" rows="3" required></textarea>
+
+            <!-- Academic Details -->
+            <label for="college">College Name:</label>
+            
+            <input type="text" id="college" name="college" required>
+            <label for="college">Select College:</label>
+        <select id="college" name="college" required>
+            <option value="">-- Select Your College --</option>
+            <option value="iit_bombay">IIT Bombay</option>
+            <option value="iit_delhi">IIT Delhi</option>
+            <option value="iit_madras">IIT Madras</option>
+            <option value="nit_trichy">NIT Trichy</option>
+            <option value="nit_warangal">NIT Warangal</option>
+            <option value="pune_university">Savitribai Phule Pune University</option>
+            <option value="mumbai_university">University of Mumbai</option>
+        </select>
+
+        <!-- Submit -->
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>
+
+
+
+            <label for="grade">Current Grade/Year:</label>
+            <input type="text" id="grade" name="grade" required>
+
+            <label for="gpa">GPA/Percentage:</label>
+            <input type="text" id="gpa" name="gpa" required>
+
+            <!-- Scholarship Details -->
+            <label for="scholarshipType">Scholarship Criteria:</label>
+            <select id="scholarshipType" name="scholarshipType" required>
+                <option value="">--Select--</option>
+                <option value="merit">Merit-Based</option>
+                <option value="need">Need-Based</option>
+                <option value="sports">Sports</option>
+                <option value="other">Other</option>
+            </select>
+
+            <!-- Document Uploads -->
+            <label for="casteCertificate">Caste Certificate:</label>
+            <input type="file" id="casteCertificate" name="casteCertificate" required>
+            <span class="file-label">Upload PDF, JPG, JPEG, PNG (Max 2MB)</span>
+            <div class="error" id="casteError"></div>
+
+            <label for="aadhaar">Aadhaar Card:</label>
+            <input type="file" id="aadhaar" name="aadhaar" required>
+            <span class="file-label">Upload PDF, JPG, JPEG, PNG (Max 2MB)</span>
+            <div class="error" id="aadhaarError"></div>
+
+            <label for="nonCriminal">Non-Criminal Certificate:</label>
+            <input type="file" id="nonCriminal" name="nonCriminal" required>
+            <span class="file-label">Upload PDF, JPG, JPEG, PNG (Max 2MB)</span>
+            <div class="error" id="nonCriminalError"></div>
+
+            <button type="submit">Submit Application</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('scholarshipForm');
+        const maxSize = 2 * 1024 * 1024; // 2MB
+        const allowedTypes = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
+
+        function validateFile(fileInput, errorDiv) {
+            const file = fileInput.files[0];
+            if (!file) return false;
+
+            if (!allowedTypes.includes(file.type)) {
+                errorDiv.textContent = "Invalid file type. Only PDF, JPG, JPEG, PNG allowed.";
+                return false;
+            } else if (file.size > maxSize) {
+                errorDiv.textContent = "File size exceeds 2MB limit.";
+                return false;
+            } else {
+                errorDiv.textContent = "";
+                return true;
+            }
+        }
+
+        form.addEventListener('submit', function(e) {
+            const casteValid = validateFile(document.getElementById('casteCertificate'), document.getElementById('casteError'));
+            const aadhaarValid = validateFile(document.getElementById('aadhaar'), document.getElementById('aadhaarError'));
+            const nonCriminalValid = validateFile(document.getElementById('nonCriminal'), document.getElementById('nonCriminalError'));
+
+            if (!casteValid || !aadhaarValid || !nonCriminalValid) {
+                e.preventDefault(); // prevent form submission if any file invalid
+                alert("Please correct the file upload errors before submitting.");
+            }
+        });
+    </script>
+</body>
+</html>
